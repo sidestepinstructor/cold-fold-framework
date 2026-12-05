@@ -276,6 +276,7 @@ class CodexSelfTest:
  
  
 def main():
+    """Run the complete clone, verification, and benchmark pipeline."""
     # Ensure UTF-8 encoding for Windows console
     if sys.stdout.encoding != 'utf-8':
         sys.stdout.reconfigure(encoding='utf-8')

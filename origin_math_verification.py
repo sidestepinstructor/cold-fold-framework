@@ -13,6 +13,7 @@ Omniverse → Absolute
 
 import math
 import json
+import sys
 from typing import Dict, Tuple, List
 
 
@@ -238,6 +239,9 @@ class OriginMathVerification:
 
 
 def main():
+    """Print the origin-mathematics verification result."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     verifier = OriginMathVerification(verbose=True)
     results = verifier.run_all()
 
