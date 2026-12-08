@@ -39,9 +39,12 @@ jobs:
         run: pip install -r requirements.txt -e ".[test]" pytest-cov
 
       - name: Run tests
-        run: pytest tests test_server.py --cov=hydrogenesi --cov=cold_fold_engine --cov-report=xml
+        run: pytest tests test_server.py test_verification_suite.py -rs --cov=hydrogenesi --cov=cold_fold_engine --cov-report=xml
         env:
           REDIS_HOST: localhost
+
+      - name: Origin math checks (exit code reflects failures)
+        run: python origin_math_verification.py
 
       - name: Check hydrogenesi against published values
         working-directory: examples

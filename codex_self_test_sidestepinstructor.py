@@ -138,14 +138,14 @@ class CodexSelfTest:
         phase_start = time.time()
  
         cff_path = os.path.join(self.work_dir, "cold-fold-framework")
-        script = os.path.join(cff_path, "comprehensive_test_suite.py")
+        script = os.path.join(cff_path, "benchmark_laws.py")
  
         if not os.path.exists(script):
             self.log(f"Script not found: {script}", prefix="✗")
             return False
  
-        self.log("Running comprehensive_test_suite.py (17 components × 3 passes)...", prefix="║")
-        success, out, err = self.run_shell(f"python comprehensive_test_suite.py", cwd=cff_path)
+        self.log("Running benchmark_laws.py (timings only)...", prefix="║")
+        success, out, err = self.run_shell(f"python benchmark_laws.py", cwd=cff_path)
  
         if not success:
             self.log(f"FAILED: {err}", prefix="✗")
@@ -250,16 +250,14 @@ class CodexSelfTest:
         total_passed = sum(1 for p in self.phase_results if p['status'] == 'PASS')
         total_phases = len(self.phase_results)
  
-        self.log(f"\nTotal Tests Executed:", prefix="")
-        self.log(f"  Origin Math Tests:     6 ✓", prefix="")
-        self.log(f"  Comprehensive Tests:  51 ✓ (17 components × 3 passes)", prefix="")
-        self.log(f"  Benchmark Cycles:     20 ✓ (10 full + 10 closed-loop)", prefix="")
         self.log(f"\nOverall Status: {total_passed}/{total_phases} phases passed", prefix="")
         self.log(f"Total Execution Time: {total_time:.2f} seconds", prefix="")
  
         self.log("\n" + "="*70)
-        self.log("VERDICT: ✓ ALL VERIFICATION PHASES PASSED", prefix="")
-        self.log("Status: READY FOR PEER REVIEW", prefix="")
+        if total_passed == total_phases:
+            self.log(f"VERDICT: ✓ ALL {total_phases} PHASES PASSED", prefix="")
+        else:
+            self.log(f"VERDICT: ✗ {total_phases - total_passed} OF {total_phases} PHASES FAILED", prefix="")
         self.log("="*70 + "\n", prefix="")
  
         # Save results

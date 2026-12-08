@@ -159,7 +159,7 @@ class ComprehensiveTestSuite:
 
         self.test_count += passes
         results['summary'] = {
-            'mean_across_passes': statistics.mean([p['mean'] for p in results['passes'] if 'mean' in p]),
+            'mean_across_passes': (statistics.mean(timed) if (timed := [p['mean'] for p in results['passes'] if 'mean' in p]) else None),
             'consistency': 'STABLE' if self._is_consistent(results['passes']) else 'VARIABLE',
         }
         return results
@@ -199,7 +199,7 @@ class ComprehensiveTestSuite:
 
         self.test_count += passes
         results['summary'] = {
-            'mean_across_passes': statistics.mean([p['mean'] for p in results['passes'] if 'mean' in p]),
+            'mean_across_passes': (statistics.mean(timed) if (timed := [p['mean'] for p in results['passes'] if 'mean' in p]) else None),
             'consistency': 'STABLE' if self._is_consistent(results['passes']) else 'VARIABLE',
         }
         return results
@@ -270,14 +270,19 @@ class ComprehensiveTestSuite:
             print(f"\n  Consistency:   {stable_count}/{len(self.results)} components STABLE")
 
             print("\n" + "="*70)
-            print("  VERDICT: ✓ ALL TESTS PASSED")
+            if self.fail_count:
+                print(f"  {self.fail_count} timing pass(es) raised an error; see above")
+            else:
+                print("  All timing passes ran without error (timings only; nothing is checked)")
             print("="*70 + "\n")
 
 
 def main():
+    """Benchmark, not a correctness test: exits 1 only if a law raised while being timed."""
     suite = ComprehensiveTestSuite(verbose=True)
-    results = suite.run_all()
+    suite.run_all()
+    return 1 if suite.fail_count else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

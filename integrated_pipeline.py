@@ -132,12 +132,12 @@ class IntegratedCosmologicalPipeline:
             'cosmogenic_phases': self.cosmogenic_stages,
             'description': '16 Laws × 4 Forces × 71-degree mapping',
             'cycle_range': '0° to 71° (closed loop)',
-            'status': 'CLOSED LOOP ✓',
+            'status': 'executed (not checked)',
         }
 
         if self.verbose:
             print(f"  Degrees: 0 → 71 (closed loop)")
-            print(f"  Status: Verified closed loop")
+            print("  Status: executed (not checked)")
 
         self.stages.append(result)
         return result
@@ -257,7 +257,7 @@ class IntegratedCosmologicalPipeline:
 
             print("\n" + "="*70)
             print("OUTCOME: Origin Math to Dragon Engine to Recycling Cycle")
-            print("Status: ✓ COMPLETE COSMOLOGICAL CYCLE VERIFIED")
+            print(f"Status: {len(self.stages)} stages executed (this script runs the stages; it checks nothing)")
             print("="*70 + "\n")
 
 

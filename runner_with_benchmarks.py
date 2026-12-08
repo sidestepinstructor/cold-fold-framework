@@ -229,7 +229,10 @@ class DragonBenchmark:
                 print(f"    Status: {closed_loop.get('status', 'UNKNOWN')}")
 
             print("\n" + "="*70)
-            print("  VERDICT: ✓ ENGINE READY FOR DEPLOYMENT")
+            if closed_loop.get('status') == 'PASS':
+                print("  Closed-loop conservation: PASS")
+            else:
+                print(f"  Closed-loop conservation: {closed_loop.get('status', 'NOT RUN')}")
             print("="*70 + "\n")
 
 
@@ -242,6 +245,8 @@ def main():
     with open('dragon_benchmark_results.json', 'w') as f:
         json.dump(results, f, indent=2)
 
+    return 0 if results.get('closed_loop', {}).get('status') == 'PASS' else 1
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

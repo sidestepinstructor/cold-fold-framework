@@ -233,14 +233,18 @@ class OriginMathVerification:
             success_rate = (self.passed / (self.passed + self.failed) * 100) if (self.passed + self.failed) > 0 else 0
             print(f"  Success Rate: {success_rate:.1f}%")
             print("\n" + "="*70)
-            print("  ORIGIN MATH STATUS: ✓ MATHEMATICALLY CONSISTENT")
+            if self.failed:
+                print(f"  ORIGIN MATH STATUS: ✗ {self.failed} CHECK(S) FAILED")
+            else:
+                print("  ORIGIN MATH STATUS: ✓ ALL CHECKS PASSED")
             print("="*70 + "\n")
 
 
 def main():
     verifier = OriginMathVerification(verbose=True)
-    results = verifier.run_all()
+    verifier.run_all()
+    return 1 if verifier.failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

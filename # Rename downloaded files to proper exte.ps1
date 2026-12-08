@@ -5,7 +5,7 @@ $baseDir = "C:\Users\Infin\OneDrive\Einstein_Engine_Engine\cold-fold-framework"
 
 # Map of incorrect names to correct names
 $renameMap = @{
-    "Comprehensive test suite · PY.txt" = "comprehensive_test_suite.py"
+    "Comprehensive test suite · PY.txt" = "benchmark_laws.py"
     "Integrated pipeline · PY.txt" = "integrated_pipeline.py"
     "Origin math verification · PY.txt" = "origin_math_verification.py"
     "Readme · MD.txt" = "README.md"

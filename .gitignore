@@ -28,3 +28,6 @@ examples/cosmogenic_run.csv
 examples/hydrogenesi_arc.pdf
 examples/hydrogenesi_arc.png
 examples/worked_example.png
+
+# Benchmark output
+dragon_benchmark_results.json
