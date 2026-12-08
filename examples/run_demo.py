@@ -138,7 +138,8 @@ def figure(path="hydrogenesi_arc"):
     axb.set_yticks(y); axb.set_yticklabels(names, fontsize=6)
     axb.set_xlim(0.6, 1.06); axb.set_ylim(-1.3, len(names) - 0.4)
     axb.set_xlabel("fissility  $x = Z^2/[50.883\\,A(1-1.7826\\,I^2)]$")
-    axb.set_title("No known nuclide reaches the fork", loc="left")
+    n_fork = sum(1 for v in vals if v >= 1.0)
+    axb.set_title(f"{n_fork} of {len(vals)} known nuclides reach the fork", loc="left")
 
     R = np.logspace(6, 1, 300)
     axc.plot(R, (1e6 / R) ** 2, color=ROT, lw=1.6)
