@@ -1,0 +1,24 @@
+# Python bytecode and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments and local config
+.venv/
+venv/
+.env
+
+# Editor and OS clutter
+.vscode/
+.idea/
+.history/
+.DS_Store
+Thumbs.db
+
+# Packaged editor extensions (install from the marketplace, don't commit)
+*.vsix
+
+# CI scan output
+trivy-results.sarif
