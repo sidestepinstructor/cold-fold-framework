@@ -4,6 +4,18 @@ The Mathematical Origin Theory of the Codex Cosmological System
 
 > This is the song that was wrote at a moment's notice it was quick and from the heart without any stops our math is music all music is math I'm sure it will add up so if you're opening this aren't you I hope it rocks through and through
 
+## Code in this repository
+
+| folder | what it is | how to check it |
+|---|---|---|
+| `hydrogenesi/` | validation suite: relations checked against published values | `cd examples && python run_demo.py` (18/18 checks agree) |
+| `cold_fold_engine/` | deterministic state machine and operator bridge | `pytest` (63 tests) |
+| `examples/` | `run_demo.py`, `worked_example.py`, reference `validation.csv` | see each script's docstring |
+| `docs/` | engine README, `BRIDGE.md`, `MANIFEST.md` | |
+
+Install with `pip install .` (add `".[test,figures]"` for pytest and matplotlib).
+Licensed MIT; see `LICENSE`.
+
 ## The Cold Fold Codex
 James Stanley · Master Edition, polished 2026-10-22
 
