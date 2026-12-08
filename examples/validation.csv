@@ -1,0 +1,21 @@
+quantity,computed,reference,reference_source,agrees
+U-238 fissility x,0.769536,0.77,liquid-drop (Cohen-Swiatecki) tabulations,yes
+Pu-239 fissility x,0.79077,,"computed only, no cross-check",
+Cf-252 fissility x,0.821293,,"computed only, no cross-check",
+Solar tau_KH (yr),3.14161e+07,3e+07,standard solar Kelvin-Helmholtz timescale,yes
+Crab spin-down luminosity (erg/s),4.52852e+38,4.5e+38,observed Crab spin-down power,yes
+Pulsar spin-up ratio (1e6 km -> 10 km),1e+10,1e+10,Math doc section VII,yes
+CNO net energy (MeV),26.73,26.73,Q-value of 4 1H -> 4He + 2e+ + 2nu,yes
+Peak B/A quoted for Fe-56 (MeV),8.79,8.79,AME2020 Fe-56; Ni-62 = 8.795 is the true maximum,yes
+Crab period round-trip P->omega->P (s),0.0333,0.0333,internal consistency,yes
+max |r1+r2-2a| on seam,4.441e-16,0.000e+00,elliptic constraint holds to machine precision,yes
+max |arg(phi)-2theta|,2.220e-16,0.000e+00,fold doubles argument to machine precision,yes
+rank(dphi) at arrest,0,0,rank drops on the arrest set,yes
+rank(dphi) off arrest,2,2,"max rank of a 2x3 Jacobian is 2, never 3",yes
+three-plane intersection error,0.000e+00,0.000e+00,recovers known O,yes
+max |e_i - e| across 4 nuclei,0.000e+00,0.000e+00,renormalization fixes eccentricity exactly,yes
+|p(2pi) - p(0)|,2.449e-16,0.000e+00,cycle closes to machine precision,yes
+"winding number, 3 turns",3,3,pi_1(S^1) = Z,yes
+|Psi_homogeneous| norm,1,1,normalized superposition,yes
+"max theta, stalling field (t<=10)",2.74683,< pi,"asymptotes to pi from below, never exceeds",yes
+"max theta, nonvanishing field (t<=10)",10,10,passes pi freely: p* is not an obstruction,yes

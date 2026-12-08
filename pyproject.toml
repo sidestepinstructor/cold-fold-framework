@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cold-fold-framework"
+version = "0.1.0"
+description = "Cold Fold framework: the hydrogenesi validation suite and the cold_fold_engine state machine"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "James Paul Stanley Jr." }]
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+figures = ["matplotlib"]
+
+[tool.setuptools]
+packages = ["hydrogenesi", "cold_fold_engine", "cold_fold_engine.cycles"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
