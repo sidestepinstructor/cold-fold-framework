@@ -10,6 +10,7 @@ The Mathematical Origin Theory of the Codex Cosmological System
 |---|---|---|
 | `hydrogenesi/` | validation suite: relations checked against published values | `cd examples && python run_demo.py` (18/18 checks agree) |
 | `cold_fold_engine/` | deterministic state machine and operator bridge | `pytest` (63 tests) |
+| `merge_gate/` | validator for merge-gate result documents: schema, references, cycles, governance rules | `pytest tests/test_merge_gate*.py` |
 | `examples/` | `run_demo.py`, `worked_example.py`, reference `validation.csv` | see each script's docstring |
 | `docs/` | engine README, `BRIDGE.md`, `MANIFEST.md` | |
 
