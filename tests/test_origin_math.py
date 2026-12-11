@@ -101,3 +101,22 @@ def test_section2_reports_failure_when_the_measurement_is_wrong(monkeypatch):
     v = om.OriginMathVerification()
     assert v.verify_vacuum_dynamo() is None
     assert v.failed == 1
+
+
+# ── §3 AGN ignition ─────────────────────────────────────────────────────────
+def test_section3_eddington_luminosity_is_si_with_c():
+    v = om.OriginMathVerification()
+    result = v.verify_agn_ignition()
+    assert result["status"] == "PASS" and result["bondi_over_eddington"] > 1
+    # L_Edd per solar mass is about 1.26e31 W with the proton-mass form; the
+    # electron-scattering opacity form used here gives ~1.47e31 W
+    L_per_msun = 4 * math.pi * om.OriginMathVerification.G * om.OriginMathVerification.M_sun \
+        * om.OriginMathVerification.c / 0.034
+    assert 1.2e31 < L_per_msun < 1.6e31
+
+
+def test_mutation_thin_medium_fails_section3(monkeypatch):
+    monkeypatch.setattr(om.OriginMathVerification, "AGN_RHO_INFINITY", 1e-27)
+    v = om.OriginMathVerification()
+    assert v.verify_agn_ignition() is None
+    assert "below the Eddington rate" in v.results["§3_AGN_Ignition"]["error"]

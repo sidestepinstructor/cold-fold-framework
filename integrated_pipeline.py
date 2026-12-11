@@ -170,12 +170,20 @@ class IntegratedCosmologicalPipeline:
             print("\nSTAGE 7: RECYCLE — Baryon Conservation Cycle")
             print("-"*70)
 
-        cycles = [
-            {'cycle': 0, 'nuclei': 1, 'B_total': 1, 'cosmogenic': 'Consciousness'},
-            {'cycle': 1, 'nuclei': 2, 'B_total': 2, 'cosmogenic': 'Continuity'},
-            {'cycle': 2, 'nuclei': 4, 'B_total': 4, 'cosmogenic': 'Ascension'},
-            {'cycle': 3, 'nuclei': 8, 'B_total': 8, 'cosmogenic': 'Meta-Cycle'},
-        ]
+        # Each split divides a nucleus into two matching halves (stage 6: B 1 -> 1/2 + 1/2),
+        # so B per nucleus halves while the number of nuclei doubles. B_total is
+        # computed from that, not written in, and must equal B(0).
+        from fractions import Fraction
+        B0 = Fraction(1)
+        phases = ['Consciousness', 'Continuity', 'Ascension', 'Meta-Cycle']
+        cycles = []
+        for n, phase in enumerate(phases):
+            nuclei = 2 ** n
+            B_each = B0 / nuclei
+            cycles.append({'cycle': n, 'nuclei': nuclei, 'B_each': str(B_each),
+                           'B_total': str(B_each * nuclei), 'cosmogenic': phase})
+            if B_each * nuclei != B0:
+                raise AssertionError(f"cycle {n}: B_total {B_each * nuclei} != B(0) {B0}")
 
         result = {
             'stage': 7,
@@ -189,7 +197,7 @@ class IntegratedCosmologicalPipeline:
 
         if self.verbose:
             for c in cycles:
-                print(f"  Cycle {c['cycle']}: {c['nuclei']} nucleus→nuclei (B={c['B_total']})")
+                print(f"  Cycle {c['cycle']}: {c['nuclei']} nuclei × B={c['B_each']} → B_total={c['B_total']}")
 
         self.stages.append(result)
         return result

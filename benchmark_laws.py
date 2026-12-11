@@ -21,8 +21,8 @@ L0 = 1.616e-35
 Ma = 2_524_204
 
 
-def law_radius(R, lam=None):
-    """C7·1  R = λ · L₀"""
+def law_radius(R):
+    """C7·1  R = λ · L₀, solved for λ."""
     lam = R / L0
     return {'law': 'C7·1', 'name': 'RADIUS', 'value': lam}
 

@@ -128,6 +128,7 @@ class OriginMathVerification:
     M_sun = 1.989e30  # kg
     AU = 1.496e11  # m
     ly = 9.461e15  # m
+    AGN_RHO_INFINITY = 1e-24  # kg/m^3 ambient density for §3 (if 1e-24 g/cm^3 was meant: 1e-21)
 
     # ── §1: FOLD TOPOLOGY ────────────────────────────────────────────────────
     def verify_fold_topology(self):
@@ -196,23 +197,28 @@ class OriginMathVerification:
         test_name = "§3_AGN_Ignition"
         try:
             M_nuc = 1e9 * self.M_sun
-            L_Edd = (4 * math.pi * self.G * M_nuc) / 0.34
+            kappa_es = 0.034  # electron-scattering opacity, m^2/kg (0.34 cm^2/g)
+            L_Edd = 4 * math.pi * self.G * M_nuc * self.c / kappa_es  # W
             eta = 0.1
             M_dot_Edd = L_Edd / (eta * self.c**2)
-            rho_infinity = 1e-24
+            rho_infinity = self.AGN_RHO_INFINITY  # kg/m^3, as written in the original
             c_s = 1e3
             lambda_bondi = 0.25
             M_dot_Bondi = (4 * math.pi * lambda_bondi * (self.G * M_nuc)**2 * rho_infinity) / c_s**3
             ignition_occurs = M_dot_Bondi > M_dot_Edd
+            assert ignition_occurs, (
+                f"Bondi rate {M_dot_Bondi:.3e} kg/s is below the Eddington rate "
+                f"{M_dot_Edd:.3e} kg/s: no ignition")
             result = {
                 'test': 'AGN Bondi vs Eddington',
-                'ignition_status': 'TRIGGERED' if ignition_occurs else 'BELOW THRESHOLD',
+                'bondi_over_eddington': round(M_dot_Bondi / M_dot_Edd, 2),
+                'ignition_status': 'TRIGGERED',
                 'status': 'PASS',
             }
             self.results[test_name] = result
             self.passed += 1
             if self.verbose:
-                print(f"✓ §3 AGN Ignition: Bondi-Eddington comparison verified")
+                print(f"✓ §3 AGN Ignition: Bondi rate {M_dot_Bondi / M_dot_Edd:.1f}x Eddington")
             return result
         except Exception as e:
             self.results[test_name] = {'error': str(e), 'status': 'FAIL'}
