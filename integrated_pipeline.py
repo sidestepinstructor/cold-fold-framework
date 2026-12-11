@@ -10,6 +10,7 @@ This pipeline maps that journey through mathematical and computational verificat
 """
 
 import json
+import sys
 import time
 
 
@@ -219,7 +220,11 @@ class IntegratedCosmologicalPipeline:
         return result
 
     def run_complete_pipeline(self):
-        """Execute: Origin Math → Dragon Engine → Full Cycle"""
+        """Execute all pipeline stages in order.
+
+        Returns:
+            list[dict]: Stage results appended during pipeline execution.
+        """
         if self.verbose:
             print("\n" + "█"*70)
             print("█  INTEGRATED COSMOLOGICAL PIPELINE")
@@ -262,6 +267,9 @@ class IntegratedCosmologicalPipeline:
 
 
 def main():
+    """Print the complete integrated cosmological pipeline."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     pipeline = IntegratedCosmologicalPipeline(verbose=True)
     results = pipeline.run_complete_pipeline()
 

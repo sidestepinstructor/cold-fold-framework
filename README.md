@@ -2,6 +2,93 @@
 
 The Mathematical Origin Theory of the Codex Cosmological System
 
+## Software overview
+
+This repository contains the Cold Fold Codex narrative and a small Python/Flask
+reference implementation. The HTTP service accepts cycle payloads and forwards
+them to `Einstein.cycle`; Redis is used as an optional append-only cycle log.
+Docker Compose also provides a local Redis service.
+
+### Repository layout
+
+| Path | Purpose |
+|---|---|
+| `README.md` | Codex overview and executable service documentation |
+| `server.py` | Primary Flask application with health and cycle endpoints |
+| `api.py` | Minimal alternate Flask cycle entry point |
+| `Einstein.py` | Core cycle function and Redis cycle logging |
+| `origin_math_verification.py` | Origin-math consistency checks |
+| `comprehensive_test_suite.py` | Dragon Engine component benchmark suite |
+| `integrated_pipeline.py` | End-to-end cosmogenic stage pipeline |
+| `runner_with_benchmarks.py` | Dragon Engine benchmark runner |
+| `test_server.py` | Flask endpoint tests |
+| `Dockerfile`, `docker-compose.yml` | Containerized local runtime |
+| `.github/workflows/` | Test, build, scan, and deployment workflows |
+
+## Run locally
+
+Requires Python 3.12 and Redis only if you want cycle payloads persisted.
+
+```bash
+python -m pip install -r requirements.txt
+python server.py
+```
+
+The service listens on `http://localhost:5000`.
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+This starts the Flask engine and Redis. Stop it with
+`docker compose down`; add `-v` to remove the Redis volume.
+
+## HTTP API
+
+### `GET /health`
+
+Returns service readiness:
+
+```json
+{"status": "healthy"}
+```
+
+### `POST /cycle`
+
+Accepts a JSON payload and echoes it with an acknowledgement. Example:
+
+```bash
+curl -X POST http://localhost:5000/cycle \
+  -H "Content-Type: application/json" \
+  -d '{"degree": 71}'
+```
+
+```json
+{"payload":{"degree":71},"status":"ok"}
+```
+
+When Redis is reachable, the payload is also appended to the
+`coldfold:cycles` Redis list. `Einstein.py` intentionally creates the Redis
+client with a default host of `redis`; set `REDIS_HOST=localhost` for a local
+Redis instance.
+
+## Verification scripts
+
+Run the standalone checks from the repository root:
+
+```bash
+python origin_math_verification.py
+python comprehensive_test_suite.py
+python runner_with_benchmarks.py
+python -m pytest test_server.py
+```
+
+The standalone scripts print human-readable results. The pytest suite covers
+the Flask endpoints and is currently the executable test entry point for
+`test_server.py`.
+
 > This is the song that was wrote at a moment's notice it was quick and from the heart without any stops our math is music all music is math I'm sure it will add up so if you're opening this aren't you I hope it rocks through and through
 
 ## The Cold Fold Codex

@@ -4,6 +4,7 @@ from server import app, run_cycle
 
 @pytest.fixture
 def client():
+    """Provide an isolated Flask test client."""
     app.config['TESTING'] = True
     with app.test_client() as client:
         yield client

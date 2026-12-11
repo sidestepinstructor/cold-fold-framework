@@ -9,6 +9,7 @@ All 71 degrees + timing analysis + conservation verification
 import time
 import math
 import json
+import sys
 import statistics
 
 
@@ -28,7 +29,15 @@ class DragonEngine:
 
     @classmethod
     def run(cls, deg):
-        """Execute single degree in 71-cycle"""
+        """Execute one degree of the 71-degree cycle.
+
+        Args:
+            deg: Cycle degree; values outside 0 through 71 are clamped.
+
+        Returns:
+            dict: Degree, forward/reverse phase, radius, exponent, and
+            cycle constants.
+        """
         deg = max(0.0, min(71.0, float(deg)))
 
         if deg <= 61:
@@ -234,6 +243,9 @@ class DragonBenchmark:
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    """Run benchmarks and write their JSON results to the repository root."""
     # Run unified benchmark suite
     benchmark = DragonBenchmark(verbose=True)
     results = benchmark.run_all_benchmarks()
