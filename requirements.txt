@@ -1,4 +1,5 @@
 flask
+jsonschema==4.25.1
 redis
 aiohttp
 requests
