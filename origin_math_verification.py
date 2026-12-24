@@ -155,9 +155,9 @@ class OriginMathVerification:
         """§9: B conserved through split"""
         test_name = "§9_Baryon_Conservation"
         try:
-            B_progenitor = 2
-            B_left = 1
-            B_right = 1
+            B_progenitor = 1
+            B_left = 1 / 2
+            B_right = 1 / 2
             conservation_holds = (B_progenitor == B_left + B_right)
             result = {
                 'test': 'Baryon number through split',

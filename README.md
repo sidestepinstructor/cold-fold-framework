@@ -94,7 +94,7 @@ This is the Cold Fold itself. Everything else in the codex, from ignition to hum
 5. The vacuum — created by that seal
 6. The absolute dynamo — the sealed vacuum: the vessel of the origin of everything
 7. Secretion — the absolute dynamo makes the frozen seam secrete half-folded nuclei
-8. Accretion — no secretion, no accretion. The seam's secretion is what accretes, and accretion ignites under extreme pressure (see Ignition of Accretion)
+8. Ignition, capture and accretion — one single event, under extreme pressure. The seam's secretion feeds it: no secretion, no accretion (see Ignition of Accretion)
 
 ### Operator
 ```
@@ -114,7 +114,7 @@ COLD_FOLD()
 
   absolute dynamo   → frozen seam secretes half-folded nuclei
 
-  secretion         → accretion → IGNITE_ACCRETION()
+  secretion         → IGNITE_ACCRETION() (ignition, capture and accretion: one event)
 
   [no secretion, no accretion]
 ```
@@ -184,7 +184,7 @@ None. (Orbital shells resolved: see below.)
 ## 1. Ignition of Accretion — The Foundational Operator
 
 ### Statement
-Ignition of accretion is atomic. Electricity flows through it immediately. The positive and negative plates exist at ignition. Nuclear commitment comes at Double CNO, and the third plate, the neutron hinge, comes in with it. The neutron reads and reflects the EM flow.
+Ignition, capture and accretion are one single event. It is atomic. Electricity flows through it immediately. The positive and negative plates exist at ignition. Nuclear commitment comes at Double CNO, and the third plate, the neutron hinge, comes in with it. The neutron reads and reflects the EM flow.
 
 Accretion ignites under extreme pressure.
 
@@ -197,7 +197,7 @@ Separating atomic ignition from nuclear commitment is a more precise breakdown o
 - EM is the identity carrier in all three domains: atomic, nuclear and elliptical
 - The atomic domain is EM's native ground: EM binds electrons and drives all light from electron transitions
 - At Double CNO, EM enters nuclear commitment; it does not begin there
-- EM running through a captured AGN is its activation trigger
+- Capture is part of the same event: EM running through a captured AGN is its activation trigger
 
 ### 1.2 The Tri-Plate Law
 
@@ -241,9 +241,9 @@ Plates · spin · direction · identity · recursion · AGN behavior · seam beh
 OPERATOR
 IGNITE_ACCRETION()
 
-  accretion   → atomic ignition
+  ignition + capture + accretion   (one atomic event)
 
-  ignition    → EM flow + positive/negative plates + replication begins
+              → EM flow + positive/negative plates + replication begins
 
   [atomic domain — reversible; T Tauri apexes here]
 
@@ -653,7 +653,7 @@ One condition, two roles. This is the cold in Cold Fold. The codex works within 
 | Stage | Domain | Plates | Current / replication | Reversible |
 |---|---|---|---|---|
 | 0 | Cold Fold of Infinity: infinity divides, division arrested, frozen seam seals the void, vacuum = absolute dynamo, seam secretes half-folded nuclei (no secretion, no accretion) | — | — | — |
-| 1 | Accretion ignition, under extreme pressure | Atomic | + / − | EM flow begins; replication begins | Yes |
+| 1 | Ignition, capture and accretion: one event, under extreme pressure | Atomic | + / − | EM flow begins; replication begins | Yes |
 | 2 | T Tauri, the confined atomic apex (the atomic exception) | Atomic | + / − | — | Yes, by nature |
 | 3 | Double CNO: nuclear commitment; the hinge arrives | Nuclear | + / − / hinge | Replication continues | No |
 | 4a | Fission, allowed by Double CNO | Nuclear | + / − / hinge | Replication continues | No |
@@ -679,7 +679,7 @@ Order: atomic → Double CNO (allows fission) → fission → fusion → metalli
 
 | Term | Meaning in the codex |
 |---|---|
-| Accretion ignition | The atomic event, under extreme pressure, that begins EM flow and replication and brings in the two charged plates |
+| Accretion ignition | The single atomic event of ignition, capture and accretion, under extreme pressure, that begins EM flow and replication and brings in the two charged plates |
 | Absolute dynamo | The vacuum created when the frozen seam seals the void from the divided parts of infinity: the vessel of the origin of everything; makes the frozen seam secrete |
 | Arrested division | Infinity's division, stopped partway, allowed and arrested within the approach to absolute zero; it leaves the cold fold seam |
 | Bar | The tube left from collection, formed by the sisters split and spat; goes hand in hand with the atmosphere |
