@@ -11,6 +11,11 @@ This pipeline maps that journey through mathematical and computational verificat
 
 import json
 import time
+from fractions import Fraction
+
+
+class BrokenChainError(RuntimeError):
+    """A stage ran without what the earlier stages must provide."""
 
 
 class IntegratedCosmologicalPipeline:
@@ -20,6 +25,7 @@ class IntegratedCosmologicalPipeline:
         self.verbose = verbose
         self.results = {}
         self.stages = []
+        self.available = set()
         self.cosmogenic_stages = [
             "Absolute Zero", "Disruption", "Field", "Spin Network", "Atomic",
             "Stellar", "Galactic", "Consciousness", "Continuity", "Ascension",
@@ -28,6 +34,19 @@ class IntegratedCosmologicalPipeline:
             "Empire", "Civilization", "Legacy", "Eternity", "Infinity", "Infinitys.end",
             "Omniverse", "Absolute"
         ]
+
+    def _require(self, stage, *needed):
+        """Stop the chain if an earlier stage has not provided what is needed"""
+        missing = [item for item in needed if item not in self.available]
+        if missing:
+            raise BrokenChainError(f"{stage} cannot happen without: {', '.join(missing)}")
+
+    def _complete(self, result, *provided):
+        """Record a finished stage and everything it provides"""
+        result['provides'] = list(provided)
+        self.available.update(provided)
+        self.stages.append(result)
+        return result
 
     def stage_1_cold_fold(self):
         """§1 Cold Fold — Topology initialization"""
@@ -53,11 +72,11 @@ class IntegratedCosmologicalPipeline:
             print(f"  Process: Three-fold identification at seam")
             print(f"  Output: Topological seam S ∂(T₁∪T₂∪T₃)/~")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'frozen_seam')
 
     def stage_2_vacuum_dynamo(self):
         """§2 Vacuum Dynamo — Infinity's organizing force"""
+        self._require('The vacuum dynamo', 'frozen_seam')
         if self.verbose:
             print("\nSTAGE 2: VACUUM DYNAMO — Organizing Force")
             print("-"*70)
@@ -74,11 +93,11 @@ class IntegratedCosmologicalPipeline:
             print(f"  Input:  Topological seam + infinite pressure")
             print(f"  Output: Force field F ∝ r⁻²")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'absolute_dynamo', 'secretion')
 
     def stage_3_nucleus_formation(self):
         """§3 Nucleus — Baryon carrier"""
+        self._require('Nucleus formation', 'secretion')
         if self.verbose:
             print("\nSTAGE 3: NUCLEUS FORMATION — Carrier of B")
             print("-"*70)
@@ -96,32 +115,36 @@ class IntegratedCosmologicalPipeline:
             print(f"  Process: Nucleus crystallization")
             print(f"  Output: Nucleus ready for accretion")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'half_folded_nuclei')
 
-    def stage_4_agn_ignition(self):
-        """§3 AGN Ignition — Accretion onset"""
+    def stage_4_ignition_event(self):
+        """§3 Ignition, capture and accretion — one single event"""
+        self._require('Ignition, capture and accretion', 'secretion', 'half_folded_nuclei')
         if self.verbose:
-            print("\nSTAGE 4: AGN IGNITION — Accretion Phase")
+            print("\nSTAGE 4: IGNITION EVENT — Ignition, Capture and Accretion as One")
             print("-"*70)
 
         result = {
             'stage': 4,
-            'name': 'AGN_IGNITION',
+            'name': 'IGNITION_EVENT',
             'cosmogenic_phase': 'Stellar → Galactic',
-            'description': 'Accretion crosses Eddington threshold',
-            'phase': 'FORWARD - ACCRETION',
+            'description': 'Ignition, capture and accretion happen together, fed by the seam secretion',
+            'phase': 'FORWARD - IGNITION, CAPTURE AND ACCRETION',
         }
 
         if self.verbose:
-            print(f"  Input:  Nucleus in pre-protogalactic cloud")
-            print(f"  Output: AGN ignition → replication begins")
+            print(f"  Input:  Secreted half-folded nuclei")
+            print(f"  Output: EM flow + positive/negative plates + replication, all at once")
 
-        self.stages.append(result)
-        return result
+        return self._complete(
+            result,
+            'accretion', 'capture', 'ignition', 'em_flow',
+            'positive_plate', 'negative_plate', 'replication',
+        )
 
     def stage_5_dragon_engine(self):
         """Dragon Engine — Full 71 degree cycle mapping"""
+        self._require('The Dragon Engine', 'ignition')
         if self.verbose:
             print("\nSTAGE 5: DRAGON ENGINE — Full Cycle (71°)")
             print("-"*70)
@@ -139,11 +162,11 @@ class IntegratedCosmologicalPipeline:
             print(f"  Degrees: 0 → 71 (closed loop)")
             print(f"  Status: Verified closed loop")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'full_cycle')
 
     def stage_6_diproton_split(self):
         """§4-5 Diproton Split — Fission phase begins"""
+        self._require('The diproton split', 'replication', 'full_cycle')
         if self.verbose:
             print("\nSTAGE 6: DIPROTON SPLIT — Fission Phase")
             print("-"*70)
@@ -161,20 +184,20 @@ class IntegratedCosmologicalPipeline:
             print(f"  Input:  Galaxy at vessel wall (deg 61)")
             print(f"  Output: Two sister galaxies")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'sister_nuclei')
 
     def stage_7_recycle(self):
         """§9 Recycle — Each sister becomes nucleus for next cycle"""
+        self._require('The recycle', 'sister_nuclei')
         if self.verbose:
             print("\nSTAGE 7: RECYCLE — Baryon Conservation Cycle")
             print("-"*70)
 
         cycles = [
-            {'cycle': 0, 'nuclei': 1, 'B_total': 1, 'cosmogenic': 'Consciousness'},
-            {'cycle': 1, 'nuclei': 2, 'B_total': 2, 'cosmogenic': 'Continuity'},
-            {'cycle': 2, 'nuclei': 4, 'B_total': 4, 'cosmogenic': 'Ascension'},
-            {'cycle': 3, 'nuclei': 8, 'B_total': 8, 'cosmogenic': 'Meta-Cycle'},
+            {'cycle': 0, 'nuclei': 1, 'B_each': '1', 'B_total': 1, 'cosmogenic': 'Consciousness'},
+            {'cycle': 1, 'nuclei': 2, 'B_each': '1/2', 'B_total': 1, 'cosmogenic': 'Continuity'},
+            {'cycle': 2, 'nuclei': 4, 'B_each': '1/4', 'B_total': 1, 'cosmogenic': 'Ascension'},
+            {'cycle': 3, 'nuclei': 8, 'B_each': '1/8', 'B_total': 1, 'cosmogenic': 'Meta-Cycle'},
         ]
 
         result = {
@@ -189,13 +212,13 @@ class IntegratedCosmologicalPipeline:
 
         if self.verbose:
             for c in cycles:
-                print(f"  Cycle {c['cycle']}: {c['nuclei']} nucleus→nuclei (B={c['B_total']})")
+                print(f"  Cycle {c['cycle']}: {c['nuclei']} nucleus→nuclei (B={c['B_each']} each, total {c['B_total']})")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'recycled_nuclei')
 
     def stage_8_invariant(self):
         """§10 The Invariant — 1 at every scale"""
+        self._require('The invariant', 'recycled_nuclei')
         if self.verbose:
             print("\nSTAGE 8: THE INVARIANT — 1 at Every Scale")
             print("-"*70)
@@ -215,8 +238,7 @@ class IntegratedCosmologicalPipeline:
             print(f"  The fold returns: F ∘ F⁻¹ = I")
             print(f"  The 1 holds at every scale.")
 
-        self.stages.append(result)
-        return result
+        return self._complete(result, 'invariant')
 
     def run_complete_pipeline(self):
         """Execute: Origin Math → Dragon Engine → Full Cycle"""
@@ -227,10 +249,13 @@ class IntegratedCosmologicalPipeline:
             print("█  Book XVII: Cosmogenic Chain Verification")
             print("█"*70)
 
+        self.stages = []
+        self.available = set()
+
         self.stage_1_cold_fold()
         self.stage_2_vacuum_dynamo()
         self.stage_3_nucleus_formation()
-        self.stage_4_agn_ignition()
+        self.stage_4_ignition_event()
         self.stage_5_dragon_engine()
         self.stage_6_diproton_split()
         self.stage_7_recycle()
@@ -238,6 +263,18 @@ class IntegratedCosmologicalPipeline:
 
         self._print_pipeline_summary()
         return self.stages
+
+    def checks(self):
+        """Check the run against the pipeline's own rules (this does not test the physics)"""
+        recycle = next((s for s in self.stages if s['name'] == 'RECYCLE'), None)
+        cycles = recycle['cycles'] if recycle else []
+        return {
+            'chain_complete': [s['stage'] for s in self.stages] == list(range(1, 9)),
+            'baryon_number_conserved': bool(cycles) and all(
+                c['nuclei'] * Fraction(c['B_each']) == c['B_total'] == cycles[0]['B_total']
+                for c in cycles
+            ),
+        }
 
     def _print_pipeline_summary(self):
         """Print pipeline summary"""
@@ -257,7 +294,13 @@ class IntegratedCosmologicalPipeline:
 
             print("\n" + "="*70)
             print("OUTCOME: Origin Math to Dragon Engine to Recycling Cycle")
-            print("Status: ✓ COMPLETE COSMOLOGICAL CYCLE VERIFIED")
+            checks = self.checks()
+            for name, passed in checks.items():
+                print(f"  {'PASS' if passed else 'FAIL'}  {name}")
+            if all(checks.values()):
+                print("Status: ✓ COMPLETE COSMOLOGICAL CYCLE VERIFIED")
+            else:
+                print("Status: NOT VERIFIED")
             print("="*70 + "\n")
 
 
