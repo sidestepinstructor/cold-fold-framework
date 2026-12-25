@@ -18,6 +18,27 @@ class BrokenChainError(RuntimeError):
     """A stage ran without what the earlier stages must provide."""
 
 
+def split_baryon_total(total, branches=2):
+    """Divide one conserved total into equal exact rational shares."""
+    total = Fraction(total)
+    if total < 0:
+        raise ValueError("baryon total cannot be negative")
+    if not isinstance(branches, int) or isinstance(branches, bool) or branches < 1:
+        raise ValueError("branches must be a positive integer")
+    share = total / branches
+    return (share,) * branches
+
+
+def merge_baryon_parts(parts):
+    """Accrete rational shares back into their exact conserved total."""
+    parts = tuple(Fraction(part) for part in parts)
+    if not parts:
+        raise ValueError("at least one baryon part is required")
+    if any(part < 0 for part in parts):
+        raise ValueError("baryon parts cannot be negative")
+    return sum(parts, Fraction(0))
+
+
 class IntegratedCosmologicalPipeline:
     """Run the complete system: Origin Math → Dragon Engine"""
 

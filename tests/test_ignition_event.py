@@ -4,9 +4,16 @@ These tests check that the code follows the codex's own rules.
 They do not test the physics.
 """
 
+from fractions import Fraction
+
 import pytest
 
-from integrated_pipeline import BrokenChainError, IntegratedCosmologicalPipeline
+from integrated_pipeline import (
+    BrokenChainError,
+    IntegratedCosmologicalPipeline,
+    merge_baryon_parts,
+    split_baryon_total,
+)
 
 EVENT = {
     "accretion", "capture", "ignition", "em_flow",
@@ -67,6 +74,44 @@ def test_each_split_shares_one_baryon_number():
 def test_default_run_passes_every_check():
     pipeline = IntegratedCosmologicalPipeline()
     pipeline.run_complete_pipeline()
+    assert all(pipeline.checks().values())
+
+
+def test_forward_single_event_carries_unity_into_accretion():
+    pipeline = before_event()
+    event = pipeline.stage_4_ignition_event()
+    assert {"ignition", "capture", "accretion"} <= set(event["provides"])
+    assert "1" == str(merge_baryon_parts(split_baryon_total(1)))
+
+
+def test_backward_accretion_reduces_exactly_to_cold_fold_unity():
+    total = Fraction(1)
+    for _ in range(8):
+        total = merge_baryon_parts(split_baryon_total(total))
+    assert total == 1
+
+
+def test_inverted_split_merge_round_trip_is_identity():
+    for total in (Fraction(1), Fraction(1, 2), Fraction(1, 8), Fraction(7, 12)):
+        parts = split_baryon_total(total, branches=3)
+        assert merge_baryon_parts(parts) == total
+
+
+def test_forward_backward_inverted_parts_form_one_conserved_cycle():
+    pipeline = IntegratedCosmologicalPipeline()
+    stages = pipeline.run_complete_pipeline()
+    event = stages[3]
+    recycle = stages[6]
+
+    assert {"ignition", "capture", "accretion"} <= set(event["provides"])
+    assert all(
+        Fraction(cycle["nuclei"]) * Fraction(cycle["B_each"])
+        == Fraction(cycle["B_total"]) == 1
+        for cycle in recycle["cycles"]
+    )
+    for cycle in recycle["cycles"]:
+        shares = split_baryon_total(cycle["B_total"], cycle["nuclei"])
+        assert merge_baryon_parts(shares) == 1
     assert all(pipeline.checks().values())
 
 
